@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The last day of NOAA-18 | The Swan Song Observatory</title>
+<meta name="description" content="On 6 June 2025 a weather satellite was switched off. Four ground stations recorded its last day. Listen to it here.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 1'%3E%3Crect width='1' height='1' fill='%23ddd'/%3E%3Crect x='1' width='1' height='1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="stage" aria-label="Picture received from the satellite">
+    <canvas id="picture" width="1040" height="1557" role="img" aria-label="Two weather satellite pictures side by side, showing Spain, Corsica and Italy"></canvas>
+  </section>
+
+  <section class="side">
+    <header>
+      <h1>The last day of NOAA&#8209;18</h1>
+      <p class="intro" id="intro">On 6 June 2025 a weather satellite was switched off. Four ground stations on three continents caught it on its last day. It sent its pictures as sound, so you can hear it go.</p>
+    </header>
+
+    <div class="now" id="now" aria-live="polite" hidden>
+      <p class="left" id="left"></p>
+      <p class="see" id="see"></p>
+    </div>
+
+    <div class="scrub" id="scrub" hidden>
+      <div class="timeline" id="timeline" role="slider" tabindex="0" aria-label="Position in the replay" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></div>
+      <p class="clock" id="clock" aria-hidden="true"></p>
+    </div>
+
+    <div class="controls">
+      <button id="short" class="primary">Play in two minutes</button>
+      <button id="full">Play in full, 47 minutes</button>
+      <button id="pause" hidden>Pause</button>
+      <button id="restart" hidden>Back to start</button>
+    </div>
+
+    <ol class="passes" id="passes"></ol>
+
+    <details>
+      <summary>About this replay</summary>
+      <p>This is a prototype for The Swan Song Observatory by Grayson Earle: live public broadcasts of satellites being switched off.</p>
+      <p>The sound is the signal as four Automatic Ground Stations recorded it. open-weather is a collaborative project started in 2020 by Sasha Engelmann and Soph Dyer. Earle designed its Automatic Ground Stations and wrote their software. The picture is decoded from that sound, two lines per second. Nothing is sharpened or filled in; only the slant from each receiver’s clock is corrected, and brightness is set once per pass.</p>
+      <p>In the two-minute version the picture is drawn faster than it arrived, while the sound plays at its real speed. The full version runs both at real speed and skips the hours between passes.</p>
+      <p>Each time is the start of the pass as logged by the archive. The shutdown time comes from <a href="https://ospo.noaa.gov/data/messages/2025/08/MSG_20250820_1410.html">NOAA’s notice</a>.</p>
+      <p>Recordings: Cosmos Astronomy Club MIT WPU, Foto Colectania, Hangar, Heidi Neilson, Ràdio Web MACBA and Zack Wettstein, 2025, <a href="https://open-weather.community/archive/">open-weather Public Archive</a>, multiple locations. CC BY-SA 4.0. Entries <a href="https://open-weather.community/archive/ow2217/">ow2217</a>, <a href="https://open-weather.community/archive/ow2223/">ow2223</a>, <a href="https://open-weather.community/archive/ow2224/">ow2224</a> and <a href="https://open-weather.community/archive/ow2226/">ow2226</a>. The pictures and sound here are shared under the same licence.</p>
+    </details>
+  </section>
+</main>
+<audio id="sound" preload="none"></audio>
+<script src="replay.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+@font-face { font-family: Overpass; src: url(fonts/overpass-latin.woff2) format("woff2"); font-weight: 300 800; font-display: swap; }
+
+/* The ground is the average grey of the static, so when the signal ends the picture becomes the page. */
+:root { --static: #5f5f5f; --deep: #0a0a0a; --paper: #fff; --soft: #e4e4e4; --line: #8d8d8d; }
+
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--static); color: var(--paper); }
+body { font: 400 1.0625rem/1.5 Overpass, "Highway Gothic", "Helvetica Neue", Arial, sans-serif; }
+main { display: grid; grid-template-columns: minmax(0, auto) minmax(20rem, 1fr); min-height: 100vh; }
+
+.stage { position: sticky; top: 0; height: 100vh; aspect-ratio: 2080 / 1557; max-width: calc(100vw - 23rem); cursor: crosshair; }
+.stage canvas { display: block; width: 100%; height: auto; aspect-ratio: 2080 / 1557; }
+
+.side { display: flex; flex-direction: column; gap: 1.75rem; padding: 2rem 2rem 2rem 2.25rem; max-width: 34rem; }
+h1 { font-weight: 300; font-size: clamp(2.1rem, 3.2vw, 3.4rem); line-height: 1.04; letter-spacing: -0.015em; text-wrap: balance; }
+.intro { margin-top: 1rem; max-width: 30ch; color: var(--paper); }
+.left { font-weight: 300; font-size: clamp(1.6rem, 2.2vw, 2.3rem); line-height: 1.12; text-wrap: balance; }
+.see { margin-top: .7rem; max-width: 42ch; }
+
+.scrub { margin: -.6rem 0 -.4rem; }
+.timeline { position: relative; display: flex; align-items: center; gap: 3px; height: 2.75rem; touch-action: none; cursor: pointer; user-select: none; }
+.seg { flex: 1 1 0; min-width: 0; height: 4px; background: rgba(255,255,255,.28); position: relative; overflow: hidden; }
+.fill { position: absolute; top: 0; bottom: 0; left: 0; width: 0; background: var(--paper); }
+.cut { flex: none; width: 2px; height: 1.25rem; background: var(--deep); }
+.tick { position: absolute; left: 0; top: 50%; width: 2px; height: 1.5rem; margin-top: -.75rem; background: var(--paper); pointer-events: none; }
+.clock { font-size: .85rem; line-height: 1.2; font-variant-numeric: tabular-nums; min-height: 1.2em; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.live .stage { cursor: ns-resize; }
+.live .stage canvas { user-select: none; }
+
+.controls { display: flex; flex-wrap: wrap; gap: .6rem; }
+button { font: inherit; line-height: 1.2; color: var(--paper); background: transparent; border: 1px solid var(--soft); border-radius: 2px; padding: .7rem 1rem .6rem; cursor: pointer; }
+button.primary { background: var(--paper); border-color: var(--paper); color: var(--deep); font-weight: 600; }
+button:hover { background: var(--deep); border-color: var(--deep); color: var(--paper); }
+:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
+
+.passes { list-style: none; padding: 0; }
+.passes button { display: grid; grid-template-columns: 5.5rem 1fr auto; align-items: center; gap: 1rem; width: 100%; padding: .45rem 0; border: 0; border-radius: 0; text-align: left; }
+.passes button:hover { background: transparent; }
+.passes button:hover .place, .passes [aria-current] .place { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+.passes [aria-current] { font-weight: 700; }
+.passes canvas { width: 5.5rem; aspect-ratio: 2080 / 1557; display: block; background: var(--static); }
+.time { font-variant-numeric: tabular-nums; }
+.off { display: flex; justify-content: space-between; border-top: 2px solid var(--paper); padding: .45rem 0 .7rem; margin-top: .6rem; }
+
+details { max-width: 62ch; font-size: .95rem; }
+summary { cursor: pointer; }
+details p { margin-top: .8rem; }
+a { color: inherit; text-underline-offset: .18em; }
+[hidden] { display: none !important; }
+
+@media (max-width: 60rem) {
+  main { display: block; }
+  .stage { height: auto; width: 100%; max-width: none; z-index: 1; background: var(--static); }
+  .side { padding: 1.25rem 1.1rem 2.5rem; gap: 1.4rem; }
+}
